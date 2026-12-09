@@ -1,31 +1,32 @@
 # Global Mobility Analysis
 
-A Python data visualisation project exploring how passport access changed between 2006 and 2025 and whether countries offer each other similar travel access.
+**Travel access expanded between 2006 and 2025. Where you hold a passport still shapes where you can go.**
 
-[Explore the analysis notebook](global-mobility.ipynb)
+We used Python and Henley Passport Index data to ask two questions. How has access changed across regions? And do countries that enjoy easy access abroad offer similar access to incoming travellers?
 
-## What we found
+## A passport can open doors that its country keeps closed
 
-- **Travel access expanded, and regional gaps persisted.** The median number of accessible destinations rose across regions, with differences in access visible throughout the period.
-- **Access was uneven in both directions.** A regional heatmap compares how easily travellers can enter destinations in the opposite direction for each pair of regions.
-- **Strong passports did not always correspond to open borders.** A country-level scatter plot compares the access passport holders receive abroad with the access each country grants incoming travellers.
+![Heatmap showing differences in travel access between pairs of regions](figures/regional-visa-asymmetry.png)
 
-The historical series measures outbound access. The reciprocity charts use a snapshot of visa rules, so they describe how reciprocity varies across places at that point in time.
+*Each cell compares access in one direction with access in the reverse direction. Values near zero indicate similar access in both directions.*
 
-## Data and methods
+1. **Access grew unevenly.** The historical trend chart tracks the median number of accessible destinations by region. Access expanded, while gaps between regions persisted.
+2. **Some regions offered more access than they received.** The heatmap shows which regional pairs had the largest differences in access depending on the direction of travel.
+3. **Passport strength and border openness tell different stories.** The country-level scatter plot shows that a passport can offer broad outbound access even when its country grants relatively limited inbound access.
 
-The analysis uses [Henley Passport Index data distributed by TidyTuesday](https://github.com/rfordatascience/tidytuesday/tree/main/data/2025/2025-09-09). We reshaped visa records into origin–destination pairs, excluded 2007 and 2009 from the historical series because their counts were all recorded as zero, and visualised trends, regional asymmetry, and country-level openness.
+The trend chart uses annual outbound access counts. The heatmap and scatter plot use a snapshot of visa rules, so the charts answer different questions about change over time and reciprocity.
 
 ## My contribution
 
-This was a team project. I contributed to data cleaning, helped redevelop the country-level scatter plot, documented the cleaning and plotting steps, and helped interpret the results. The notebook credits the full team.
+This was a team project. I helped clean and reshape the visa records into origin–destination pairs and redeveloped parts of the country-level scatter plot. I also documented how the data and charts were prepared and helped interpret the findings. The notebook credits the full team.
 
-## Run the notebook
+## Explore the analysis
 
-Open `global-mobility.ipynb` in Google Colab or Jupyter and run the cells from top to bottom. In a local Python environment, install the dependencies first.
+- [Python notebook](global-mobility.ipynb) · Data cleaning, methodology, three visualisations, and discussion
+- [Data source](https://github.com/rfordatascience/tidytuesday/tree/main/data/2025/2025-09-09) · Henley Passport Index data distributed by TidyTuesday
+
+Open the notebook in Colab or Jupyter and run the cells from top to bottom to regenerate the interactive charts. The notebook downloads the data from GitHub. To run locally, install the dependencies first.
 
 ```bash
 python -m pip install notebook pandas numpy seaborn matplotlib plotly
 ```
-
-The notebook downloads its data from GitHub and needs internet access. Run the plotting cells to view and interact with the Plotly charts.
